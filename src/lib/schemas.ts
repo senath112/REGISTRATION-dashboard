@@ -1,6 +1,9 @@
 import { z } from "zod";
 
 export const registrationFormSchema = z.object({
+  competition: z.enum(['rc-race', 'creative-car'], {
+    errorMap: () => ({ message: 'Please select a competition.' }),
+  }),
   fullName: z.string().min(2, {
     message: 'Full name must be at least 2 characters.',
   }),
@@ -10,7 +13,7 @@ export const registrationFormSchema = z.object({
   rcCarModel: z.string().min(1, {
     message: 'Please enter your RC car model.',
   }),
-  raceClass: z.enum(['junior', 'senior', 'open'], {
+  raceClass: z.enum(['Junior', 'Senior', 'Open'], {
     errorMap: () => ({ message: 'Please select a race class.' }),
   }),
 });

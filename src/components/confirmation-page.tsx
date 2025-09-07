@@ -1,6 +1,6 @@
 'use client';
 
-import { PartyPopper, User, Mail, Car, Trophy } from 'lucide-react';
+import { PartyPopper, User, Mail, Car, Trophy, Gamepad2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import type { RegistrationData } from '@/lib/schemas';
@@ -21,6 +21,11 @@ export function ConfirmationPage({ submission, onReset }: ConfirmationPageProps)
       <CardContent className="space-y-4">
         <h3 className="text-lg font-semibold text-center">Your Race Details</h3>
         <div className="rounded-lg border bg-background/50 p-4 space-y-3 text-sm">
+           <div className="flex items-center">
+            <Gamepad2 className="h-4 w-4 mr-3 text-accent" />
+            <strong>Competition:</strong>
+            <span className="ml-2 capitalize">{submission.competition.replace('-', ' ')}</span>
+          </div>
           <div className="flex items-center">
             <User className="h-4 w-4 mr-3 text-accent" />
             <strong>Name:</strong>
@@ -33,12 +38,12 @@ export function ConfirmationPage({ submission, onReset }: ConfirmationPageProps)
           </div>
           <div className="flex items-center">
             <Car className="h-4 w-4 mr-3 text-accent" />
-            <strong>RC Car Model:</strong>
+            <strong>Car Model/Name:</strong>
             <span className="ml-2">{submission.rcCarModel}</span>
           </div>
           <div className="flex items-center">
             <Trophy className="h-4 w-4 mr-3 text-accent" />
-            <strong>Race Class:</strong>
+            <strong>Class:</strong>
             <span className="ml-2 capitalize">{submission.raceClass}</span>
           </div>
         </div>

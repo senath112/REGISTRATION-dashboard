@@ -5,7 +5,7 @@ import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { Loader2, User, Mail, Car, Trophy } from 'lucide-react';
+import { Loader2, User, Mail, Car, Trophy, Gamepad2 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -50,7 +50,7 @@ function SubmitButton() {
       className="w-full bg-primary text-primary-foreground hover:bg-primary/80 transition-all duration-300 hover:glow-primary"
     >
       {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-      Register for Race
+      Register for Competition
     </Button>
   );
 }
@@ -90,12 +90,36 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
   return (
     <Card className="w-full bg-card/50 backdrop-blur-sm border-primary/20">
       <CardHeader>
-        <CardTitle className="font-headline text-2xl">Race Registration</CardTitle>
+        <CardTitle className="font-headline text-2xl">Competition Registration</CardTitle>
         <CardDescription>Enter your details to join the competition.</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
           <form action={formAction} className="space-y-6">
+            <FormField
+              control={form.control}
+              name="competition"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Competition</FormLabel>
+                   <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
+                    <FormControl>
+                      <div className="relative">
+                        <Gamepad2 className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <SelectTrigger className="pl-10">
+                          <SelectValue placeholder="Select a competition" />
+                        </SelectTrigger>
+                      </div>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="rc-race">RC Race</SelectItem>
+                      <SelectItem value="creative-car">Creative Car</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <FormField
               control={form.control}
               name="fullName"
@@ -133,11 +157,11 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
               name="rcCarModel"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>RC Car Model</FormLabel>
+                  <FormLabel>Car Model/Name</FormLabel>
                   <FormControl>
                     <div className="relative">
                       <Car className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input placeholder="e.g. Traxxas Slash 4x4" {...field} className="pl-10" />
+                      <Input placeholder="e.g. Traxxas Slash 4x4 or 'The Flash'" {...field} className="pl-10" />
                     </div>
                   </FormControl>
                   <FormMessage />
@@ -149,7 +173,7 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
               name="raceClass"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Race Class</FormLabel>
+                  <FormLabel>Class</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                     <FormControl>
                       <div className="relative">
@@ -160,9 +184,9 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
                       </div>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="junior">Junior</SelectItem>
-                      <SelectItem value="senior">Senior</SelectItem>
-                      <SelectItem value="open">Open</SelectItem>
+                      <SelectItem value="Junior">Junior</SelectItem>
+                      <SelectItem value="Senior">Senior</SelectItem>
+                      <SelectItem value="Open">Open</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />

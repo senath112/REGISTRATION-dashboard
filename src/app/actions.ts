@@ -41,6 +41,7 @@ export async function styleImageAction(prevState: any, formData: FormData) {
 
 export async function registerUserAction(prevState: any, formData: FormData) {
   const validatedFields = registrationFormSchema.safeParse({
+    competition: formData.get('competition'),
     fullName: formData.get('fullName'),
     email: formData.get('email'),
     rcCarModel: formData.get('rcCarModel'),
@@ -53,10 +54,14 @@ export async function registerUserAction(prevState: any, formData: FormData) {
       submission: null,
     };
   }
+  
+  const { competition, raceClass, ...restData } = validatedFields.data;
 
   try {
-    // Save the registration to a collection named after the race class
-    await addDoc(collection(firestore, validatedFields.data.raceClass), validatedFields.data);
+    // Save the registration to a collection named after the competition, then sub-collection for race class
+    const collectionPath = `${competition}/${raceClass}/registrations`;
+    await addDoc(collection(firestore, collectionPath), restData);
+    
     return {
       message: 'Registration successful!',
       submission: validatedFields.data,
