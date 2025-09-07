@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
@@ -72,7 +73,7 @@ function SubmitButton() {
 
 
 export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
-  const [state, formAction] = useFormState(registerUserAction, initialState);
+  const [state, formAction] = useActionState(registerUserAction, initialState);
   const { toast } = useToast();
 
   const form = useForm<RegistrationData>({
