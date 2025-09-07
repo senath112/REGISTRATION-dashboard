@@ -55,7 +55,8 @@ export async function registerUserAction(prevState: any, formData: FormData) {
   }
 
   try {
-    await addDoc(collection(firestore, 'registrations'), validatedFields.data);
+    // Save the registration to a collection named after the race class
+    await addDoc(collection(firestore, validatedFields.data.raceClass), validatedFields.data);
     return {
       message: 'Registration successful!',
       submission: validatedFields.data,
