@@ -94,14 +94,14 @@ export default function Home() {
                     <span className="text-muted-foreground">Heat 1</span>
                   </li>
                   <li className="flex justify-between">
-                    <span>11:30 AM - Intermediate Class</span>{' '}
+                    <span>11:30 AM - Senior Class</span>{' '}
                     <span className="text-muted-foreground">Qualifiers</span>
                   </li>
                   <li className="flex justify-between">
                     <span>01:00 PM - Lunch Break</span>
                   </li>
                   <li className="flex justify-between">
-                    <span>02:00 PM - Pro Class</span> <span className="text-muted-foreground">Finals</span>
+                    <span>02:00 PM - Open Class</span> <span className="text-muted-foreground">Finals</span>
                   </li>
                   <li className="flex justify-between">
                     <span>04:00 PM - Awards Ceremony</span>{' '}
