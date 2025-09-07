@@ -6,12 +6,13 @@ import { getFirestore } from "firebase/firestore";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "TODO:_your_api_key",
-  authDomain: "TODO:your_auth_domain",
-  projectId: "TODO:your_project_id",
-  storageBucket: "TODO:your_storage_bucket",
-  messagingSenderId: "TODO:your_messaging_sender_id",
-  appId: "TODO:your_app_id"
+  apiKey: "AIzaSyDT5VRlHhC85LCohQkkSIoU8GBmKLzU52o",
+  authDomain: "rc-car-competition-25.firebaseapp.com",
+  databaseURL: "https://rc-car-competition-25-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "rc-car-competition-25",
+  storageBucket: "rc-car-competition-25.firebasestorage.app",
+  messagingSenderId: "470309810186",
+  appId: "1:470309810186:web:88584af5d28c553298eff3"
 };
 
 
