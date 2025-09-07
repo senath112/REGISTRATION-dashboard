@@ -10,7 +10,7 @@ export const registrationFormSchema = z.object({
   rcCarModel: z.string().min(1, {
     message: 'Please enter your RC car model.',
   }),
-  raceClass: z.enum(['beginner', 'intermediate', 'pro'], {
+  raceClass: z.enum(['junior', 'senior', 'open'], {
     errorMap: () => ({ message: 'Please select a race class.' }),
   }),
 });
