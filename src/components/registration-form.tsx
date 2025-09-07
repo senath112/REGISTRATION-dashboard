@@ -115,56 +115,6 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
           >
             <FormField
               control={form.control}
-              name="competitions"
-              render={() => (
-                <FormItem>
-                  <div className="mb-4">
-                    <FormLabel className="text-base">Competitions</FormLabel>
-                    <FormDescription>
-                      Select the competitions you want to join.
-                    </FormDescription>
-                  </div>
-                  {competitions.map((item) => (
-                    <FormField
-                      key={item.id}
-                      control={form.control}
-                      name="competitions"
-                      render={({ field }) => {
-                        return (
-                          <FormItem
-                            key={item.id}
-                            className="flex flex-row items-start space-x-3 space-y-0"
-                          >
-                            <FormControl>
-                              <Checkbox
-                                name="competitions"
-                                value={item.id}
-                                checked={field.value?.includes(item.id)}
-                                onCheckedChange={(checked) => {
-                                  return checked
-                                    ? field.onChange([...field.value, item.id])
-                                    : field.onChange(
-                                        field.value?.filter(
-                                          (value) => value !== item.id
-                                        )
-                                      );
-                                }}
-                              />
-                            </FormControl>
-                            <FormLabel className="font-normal">
-                              {item.label}
-                            </FormLabel>
-                          </FormItem>
-                        );
-                      }}
-                    />
-                  ))}
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
               name="fullName"
               render={({ field }) => (
                 <FormItem>
@@ -223,6 +173,56 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
                       <Input placeholder="e.g. Traxxas Slash 4x4 or 'The Flash'" {...field} className="pl-10" />
                     </div>
                   </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="competitions"
+              render={() => (
+                <FormItem>
+                  <div className="mb-4">
+                    <FormLabel className="text-base">Competitions</FormLabel>
+                    <FormDescription>
+                      Select the competitions you want to join.
+                    </FormDescription>
+                  </div>
+                  {competitions.map((item) => (
+                    <FormField
+                      key={item.id}
+                      control={form.control}
+                      name="competitions"
+                      render={({ field }) => {
+                        return (
+                          <FormItem
+                            key={item.id}
+                            className="flex flex-row items-start space-x-3 space-y-0"
+                          >
+                            <FormControl>
+                              <Checkbox
+                                name="competitions"
+                                value={item.id}
+                                checked={field.value?.includes(item.id)}
+                                onCheckedChange={(checked) => {
+                                  return checked
+                                    ? field.onChange([...field.value, item.id])
+                                    : field.onChange(
+                                        field.value?.filter(
+                                          (value) => value !== item.id
+                                        )
+                                      );
+                                }}
+                              />
+                            </FormControl>
+                            <FormLabel className="font-normal">
+                              {item.label}
+                            </FormLabel>
+                          </FormItem>
+                        );
+                      }}
+                    />
+                  ))}
                   <FormMessage />
                 </FormItem>
               )}
