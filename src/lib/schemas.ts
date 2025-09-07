@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 export const registrationFormSchema = z.object({
-  competition: z.enum(['rc-race', 'creative-car'], {
-    errorMap: () => ({ message: 'Please select a competition.' }),
+  competitions: z.array(z.string()).refine((value) => value.some((item) => item), {
+    message: 'You have to select at least one competition.',
   }),
   fullName: z.string().min(2, {
     message: 'Full name must be at least 2 characters.',

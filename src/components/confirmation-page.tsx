@@ -23,8 +23,8 @@ export function ConfirmationPage({ submission, onReset }: ConfirmationPageProps)
         <div className="rounded-lg border bg-background/50 p-4 space-y-3 text-sm">
            <div className="flex items-center">
             <Gamepad2 className="h-4 w-4 mr-3 text-accent" />
-            <strong>Competition:</strong>
-            <span className="ml-2 capitalize">{submission.competition.replace('-', ' ')}</span>
+            <strong>Competitions:</strong>
+            <span className="ml-2 capitalize">{submission.competitions.map(c => c.replace('-', ' ')).join(', ')}</span>
           </div>
           <div className="flex items-center">
             <User className="h-4 w-4 mr-3 text-accent" />

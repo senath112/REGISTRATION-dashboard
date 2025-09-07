@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -28,6 +29,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { registerUserAction } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { registrationFormSchema, type RegistrationData } from '@/lib/schemas';
+import { Checkbox } from './ui/checkbox';
 
 export type { RegistrationData };
 
@@ -40,6 +42,10 @@ const initialState = {
   submission: null,
 };
 
+const competitions = [
+  { id: 'rc-race', label: 'RC Race' },
+  { id: 'creative-car', label: 'Creative Car' },
+] as const;
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -63,6 +69,7 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
   const form = useForm<RegistrationData>({
     resolver: zodResolver(registrationFormSchema),
     defaultValues: {
+      competitions: [],
       fullName: '',
       email: '',
       rcCarModel: '',
@@ -86,6 +93,8 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
       }
     }
   }, [state, onSuccess, toast]);
+  
+  const formRef = React.useRef<HTMLFormElement>(null);
 
   return (
     <Card className="w-full bg-card/50 backdrop-blur-sm border-primary/20">
@@ -95,27 +104,60 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
       </CardHeader>
       <CardContent>
         <Form {...form}>
-          <form action={formAction} className="space-y-6">
+          <form
+            ref={formRef}
+            action={formAction}
+            className="space-y-6"
+            onSubmit={form.handleSubmit(() => {
+              formRef.current?.submit();
+            })}
+          >
             <FormField
               control={form.control}
-              name="competition"
-              render={({ field }) => (
+              name="competitions"
+              render={() => (
                 <FormItem>
-                  <FormLabel>Competition</FormLabel>
-                   <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
-                    <FormControl>
-                      <div className="relative">
-                        <Gamepad2 className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <SelectTrigger className="pl-10">
-                          <SelectValue placeholder="Select a competition" />
-                        </SelectTrigger>
-                      </div>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="rc-race">RC Race</SelectItem>
-                      <SelectItem value="creative-car">Creative Car</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <div className="mb-4">
+                    <FormLabel className="text-base">Competitions</FormLabel>
+                    <FormDescription>
+                      Select the competitions you want to join.
+                    </FormDescription>
+                  </div>
+                  {competitions.map((item) => (
+                    <FormField
+                      key={item.id}
+                      control={form.control}
+                      name="competitions"
+                      render={({ field }) => {
+                        return (
+                          <FormItem
+                            key={item.id}
+                            className="flex flex-row items-start space-x-3 space-y-0"
+                          >
+                            <FormControl>
+                              <Checkbox
+                                name="competitions"
+                                value={item.id}
+                                checked={field.value?.includes(item.id)}
+                                onCheckedChange={(checked) => {
+                                  return checked
+                                    ? field.onChange([...field.value, item.id])
+                                    : field.onChange(
+                                        field.value?.filter(
+                                          (value) => value !== item.id
+                                        )
+                                      );
+                                }}
+                              />
+                            </FormControl>
+                            <FormLabel className="font-normal">
+                              {item.label}
+                            </FormLabel>
+                          </FormItem>
+                        );
+                      }}
+                    />
+                  ))}
                   <FormMessage />
                 </FormItem>
               )}
