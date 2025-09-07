@@ -90,7 +90,7 @@ export default function Home() {
                     <span>09:00 AM - Check-in</span> <span className="text-primary font-semibold">Open</span>
                   </li>
                   <li className="flex justify-between">
-                    <span>10:00 AM - Beginner Class</span>{' '}
+                    <span>10:00 AM - Junior Class</span>{' '}
                     <span className="text-muted-foreground">Heat 1</span>
                   </li>
                   <li className="flex justify-between">
