@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -72,7 +73,7 @@ export default function Home() {
                   <Calendar className="h-5 w-5 mt-1 text-primary flex-shrink-0" />
                   <div>
                     <h4 className="font-semibold">Date & Time</h4>
-                    <p className="text-muted-foreground">October 25, 2025 - 9:00 AM JST</p>
+                    <p className="text-muted-foreground">October 25, 2025 - 8:00 AM JST</p>
                   </div>
                 </div>
               </CardContent>
@@ -87,24 +88,24 @@ export default function Home() {
               <CardContent>
                 <ul className="space-y-3 text-sm">
                   <li className="flex justify-between">
-                    <span>09:00 AM - Check-in</span> <span className="text-primary font-semibold">Open</span>
+                    <span>08:00 AM - Check-in</span> <span className="text-primary font-semibold">Open</span>
                   </li>
                   <li className="flex justify-between">
-                    <span>10:00 AM - Junior Class</span>{' '}
-                    <span className="text-muted-foreground">Heat 1</span>
+                    <span>09:00 AM - Junior Class</span>{' '}
+                    <span className="text-muted-foreground">Heats</span>
                   </li>
                   <li className="flex justify-between">
-                    <span>11:30 AM - Senior Class</span>{' '}
+                    <span>10:00 AM - Senior Class</span>{' '}
                     <span className="text-muted-foreground">Qualifiers</span>
                   </li>
                   <li className="flex justify-between">
-                    <span>01:00 PM - Lunch Break</span>
+                    <span>11:00 AM - Open Class</span> <span className="text-muted-foreground">Finals</span>
                   </li>
                   <li className="flex justify-between">
-                    <span>02:00 PM - Open Class</span> <span className="text-muted-foreground">Finals</span>
+                    <span>12:00 PM - Finals (All Classes)</span>
                   </li>
                   <li className="flex justify-between">
-                    <span>04:00 PM - Awards Ceremony</span>{' '}
+                    <span>01:00 PM - Awards Ceremony</span>{' '}
                     <span className="text-accent font-semibold">Podium</span>
                   </li>
                 </ul>
