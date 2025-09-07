@@ -6,7 +6,6 @@ import { Calendar, MapPin, Trophy } from 'lucide-react';
 import { RegistrationForm } from '@/components/registration-form';
 import type { RegistrationData } from '@/lib/schemas';
 import { ConfirmationPage } from '@/components/confirmation-page';
-import { StyleTool } from '@/components/style-tool';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 
@@ -44,12 +43,6 @@ export default function Home() {
               ) : (
                 <ConfirmationPage submission={submission} onReset={handleReset} />
               )}
-            </section>
-
-            <Separator className="my-8 border-primary/20" />
-
-            <section id="ai-styler">
-              <StyleTool />
             </section>
           </div>
 
