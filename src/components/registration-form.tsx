@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect } from 'react';
+import { useFormState, useFormStatus } from 'react-dom';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
@@ -23,6 +25,9 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { registerUserAction } from '@/app/actions';
+import { useToast } from '@/hooks/use-toast';
+
 
 export const formSchema = z.object({
   fullName: z.string().min(2, {
@@ -45,7 +50,31 @@ interface RegistrationFormProps {
   onSuccess: (data: RegistrationData) => void;
 }
 
+const initialState = {
+  message: null,
+  submission: null,
+};
+
+
+function SubmitButton() {
+  const { pending } = useFormStatus();
+  return (
+    <Button
+      type="submit"
+      disabled={pending}
+      className="w-full bg-primary text-primary-foreground hover:bg-primary/80 transition-all duration-300 hover:glow-primary"
+    >
+      {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+      Register for Race
+    </Button>
+  );
+}
+
+
 export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
+  const [state, formAction] = useFormState(registerUserAction, initialState);
+  const { toast } = useToast();
+
   const form = useForm<RegistrationData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -55,17 +84,23 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
     },
   });
 
-  const { isSubmitting } = form.formState;
-
-  function onSubmit(values: RegistrationData) {
-    // Simulate API call
-    return new Promise<void>((resolve) => {
-      setTimeout(() => {
-        onSuccess(values);
-        resolve();
-      }, 1000);
-    });
-  }
+  useEffect(() => {
+    if (state.message) {
+      if (state.submission) {
+        toast({
+          title: 'Success!',
+          description: state.message,
+        });
+        onSuccess(state.submission);
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'Uh oh!',
+          description: state.message,
+        });
+      }
+    }
+  }, [state, onSuccess, toast]);
 
   return (
     <Card className="w-full bg-card/50 backdrop-blur-sm border-primary/20">
@@ -75,7 +110,7 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
       </CardHeader>
       <CardContent>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <form action={formAction} className="space-y-6">
             <FormField
               control={form.control}
               name="fullName"
@@ -130,7 +165,7 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Race Class</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                     <FormControl>
                       <div className="relative">
                         <Trophy className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -149,14 +184,7 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
                 </FormItem>
               )}
             />
-            <Button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-primary text-primary-foreground hover:bg-primary/80 transition-all duration-300 hover:glow-primary"
-            >
-              {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-              Register for Race
-            </Button>
+            <SubmitButton />
           </form>
         </Form>
       </CardContent>
