@@ -1,9 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useActionState } from 'react';
+import { useEffect, useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
-import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { Loader2, User, Mail, Car, Trophy } from 'lucide-react';
@@ -28,24 +26,9 @@ import {
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { registerUserAction } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
+import { registrationFormSchema, type RegistrationData } from '@/lib/schemas';
 
-
-export const formSchema = z.object({
-  fullName: z.string().min(2, {
-    message: 'Full name must be at least 2 characters.',
-  }),
-  email: z.string().email({
-    message: 'Please enter a valid email address.',
-  }),
-  rcCarModel: z.string().min(1, {
-    message: 'Please enter your RC car model.',
-  }),
-  raceClass: z.enum(['beginner', 'intermediate', 'pro'], {
-    errorMap: () => ({ message: 'Please select a race class.' }),
-  }),
-});
-
-export type RegistrationData = z.infer<typeof formSchema>;
+export type { RegistrationData };
 
 interface RegistrationFormProps {
   onSuccess: (data: RegistrationData) => void;
@@ -77,7 +60,7 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
   const { toast } = useToast();
 
   const form = useForm<RegistrationData>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(registrationFormSchema),
     defaultValues: {
       fullName: '',
       email: '',

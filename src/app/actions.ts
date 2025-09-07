@@ -3,7 +3,7 @@
 import { z } from 'zod';
 import { applyNeonSynthwaveStyle } from '@/ai/flows/apply-neon-synthwave-style';
 import { firestore } from '@/lib/firebase';
-import { formSchema as registrationFormSchema } from '@/components/registration-form';
+import { registrationFormSchema } from '@/lib/schemas';
 import { addDoc, collection } from 'firebase/firestore';
 
 const StyleImageInput = z.object({

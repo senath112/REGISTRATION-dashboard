@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { Calendar, MapPin, Trophy } from 'lucide-react';
-import { RegistrationForm, type RegistrationData } from '@/components/registration-form';
+import { RegistrationForm } from '@/components/registration-form';
+import type { RegistrationData } from '@/lib/schemas';
 import { ConfirmationPage } from '@/components/confirmation-page';
 import { StyleTool } from '@/components/style-tool';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';

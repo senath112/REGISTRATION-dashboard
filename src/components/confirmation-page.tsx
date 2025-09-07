@@ -3,7 +3,7 @@
 import { PartyPopper, User, Mail, Car, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import type { RegistrationData } from './registration-form';
+import type { RegistrationData } from '@/lib/schemas';
 
 interface ConfirmationPageProps {
   submission: RegistrationData;
