@@ -44,6 +44,7 @@ export async function registerUserAction(prevState: any, formData: FormData) {
     competitions: formData.getAll('competitions'),
     fullName: formData.get('fullName'),
     email: formData.get('email'),
+    school: formData.get('school'),
     rcCarModel: formData.get('rcCarModel'),
     raceClass: formData.get('raceClass'),
   });

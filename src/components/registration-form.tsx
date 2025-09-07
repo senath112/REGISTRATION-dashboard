@@ -5,7 +5,7 @@ import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { Loader2, User, Mail, Car, Trophy, Gamepad2 } from 'lucide-react';
+import { Loader2, User, Mail, Car, Trophy, Gamepad2, School } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -72,6 +72,7 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
       competitions: [],
       fullName: '',
       email: '',
+      school: '',
       rcCarModel: '',
     },
   });
@@ -172,6 +173,22 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
                     <div className="relative">
                       <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                       <Input placeholder="e.g. Alex Ryder" {...field} className="pl-10" />
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+             <FormField
+              control={form.control}
+              name="school"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>School</FormLabel>
+                  <FormControl>
+                    <div className="relative">
+                      <School className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                      <Input placeholder="e.g. Kyoto University" {...field} className="pl-10" />
                     </div>
                   </FormControl>
                   <FormMessage />

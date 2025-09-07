@@ -1,6 +1,6 @@
 'use client';
 
-import { PartyPopper, User, Mail, Car, Trophy, Gamepad2 } from 'lucide-react';
+import { PartyPopper, User, Mail, Car, Trophy, Gamepad2, School } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import type { RegistrationData } from '@/lib/schemas';
@@ -30,6 +30,11 @@ export function ConfirmationPage({ submission, onReset }: ConfirmationPageProps)
             <User className="h-4 w-4 mr-3 text-accent" />
             <strong>Name:</strong>
             <span className="ml-2">{submission.fullName}</span>
+          </div>
+           <div className="flex items-center">
+            <School className="h-4 w-4 mr-3 text-accent" />
+            <strong>School:</strong>
+            <span className="ml-2">{submission.school}</span>
           </div>
           <div className="flex items-center">
             <Mail className="h-4 w-4 mr-3 text-accent" />

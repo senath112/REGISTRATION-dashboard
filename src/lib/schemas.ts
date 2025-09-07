@@ -10,6 +10,9 @@ export const registrationFormSchema = z.object({
   email: z.string().email({
     message: 'Please enter a valid email address.',
   }),
+  school: z.string().min(2, {
+    message: 'School name must be at least 2 characters.',
+  }),
   rcCarModel: z.string().min(1, {
     message: 'Please enter your RC car model.',
   }),
