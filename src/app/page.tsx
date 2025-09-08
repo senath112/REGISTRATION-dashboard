@@ -7,11 +7,9 @@ import { RegistrationForm } from '@/components/registration-form';
 import type { RegistrationData } from '@/lib/schemas';
 import { ConfirmationPage } from '@/components/confirmation-page';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
 
 export default function Home() {
   const [submission, setSubmission] = useState<RegistrationData | null>(null);
-  const [isInteracted, setIsInteracted] = useState(false);
 
   const handleSuccess = (data: RegistrationData) => {
     setSubmission(data);
@@ -19,11 +17,6 @@ export default function Home() {
 
   const handleReset = () => {
     setSubmission(null);
-    setIsInteracted(false);
-  };
-
-  const handleInteraction = () => {
-    setIsInteracted(true);
   };
 
   return (
@@ -43,20 +36,12 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
           {/* Main Content: Registration/Confirmation */}
           <div className="lg:col-span-2 space-y-8">
-            <section id="registration" className="relative">
-              {isInteracted && (
-                <div
-                  className="absolute -inset-1 rounded-xl bg-gradient-to-r from-primary via-accent to-primary opacity-75 blur-lg animate-pulse"
-                  aria-hidden="true"
-                ></div>
+            <section id="registration">
+              {!submission ? (
+                <RegistrationForm onSuccess={handleSuccess} />
+              ) : (
+                <ConfirmationPage submission={submission} onReset={handleReset} />
               )}
-               <div className="relative">
-                {!submission ? (
-                  <RegistrationForm onSuccess={handleSuccess} onInteraction={handleInteraction} />
-                ) : (
-                  <ConfirmationPage submission={submission} onReset={handleReset} />
-                )}
-              </div>
             </section>
           </div>
 

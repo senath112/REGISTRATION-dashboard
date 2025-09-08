@@ -1,6 +1,7 @@
+
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -33,7 +34,6 @@ import { Checkbox } from './ui/checkbox';
 
 interface RegistrationFormProps {
   onSuccess: (data: RegistrationData) => void;
-  onInteraction: () => void;
 }
 
 const initialState = {
@@ -61,17 +61,9 @@ function SubmitButton() {
 }
 
 
-export function RegistrationForm({ onSuccess, onInteraction }: RegistrationFormProps) {
+export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
   const [state, formAction] = useActionState(registerUserAction, initialState);
   const { toast } = useToast();
-  const [interacted, setInteracted] = useState(false);
-
-  const handleInteraction = () => {
-    if (!interacted) {
-      onInteraction();
-      setInteracted(true);
-    }
-  };
 
   const form = useForm<RegistrationFormData>({
     resolver: zodResolver(registrationFormSchema),
@@ -119,8 +111,6 @@ export function RegistrationForm({ onSuccess, onInteraction }: RegistrationFormP
             onSubmit={form.handleSubmit(() => {
               formRef.current?.submit();
             })}
-            onFocus={handleInteraction}
-            onChange={handleInteraction}
           >
             <FormField
               control={form.control}
