@@ -37,12 +37,18 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
           {/* Main Content: Registration/Confirmation */}
           <div className="lg:col-span-2 space-y-8">
-            <section id="registration">
-              {!submission ? (
-                <RegistrationForm onSuccess={handleSuccess} />
-              ) : (
-                <ConfirmationPage submission={submission} onReset={handleReset} />
-              )}
+            <section id="registration" className="relative">
+              <div
+                className="absolute -inset-1 rounded-xl bg-gradient-to-r from-primary via-accent to-primary opacity-75 blur-lg animate-pulse"
+                aria-hidden="true"
+              ></div>
+               <div className="relative">
+                {!submission ? (
+                  <RegistrationForm onSuccess={handleSuccess} />
+                ) : (
+                  <ConfirmationPage submission={submission} onReset={handleReset} />
+                )}
+              </div>
             </section>
           </div>
 
