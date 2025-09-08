@@ -11,6 +11,7 @@ import { Separator } from '@/components/ui/separator';
 
 export default function Home() {
   const [submission, setSubmission] = useState<RegistrationData | null>(null);
+  const [isInteracted, setIsInteracted] = useState(false);
 
   const handleSuccess = (data: RegistrationData) => {
     setSubmission(data);
@@ -18,6 +19,11 @@ export default function Home() {
 
   const handleReset = () => {
     setSubmission(null);
+    setIsInteracted(false);
+  };
+
+  const handleInteraction = () => {
+    setIsInteracted(true);
   };
 
   return (
@@ -38,13 +44,15 @@ export default function Home() {
           {/* Main Content: Registration/Confirmation */}
           <div className="lg:col-span-2 space-y-8">
             <section id="registration" className="relative">
-              <div
-                className="absolute -inset-1 rounded-xl bg-gradient-to-r from-primary via-accent to-primary opacity-75 blur-lg animate-pulse"
-                aria-hidden="true"
-              ></div>
+              {isInteracted && (
+                <div
+                  className="absolute -inset-1 rounded-xl bg-gradient-to-r from-primary via-accent to-primary opacity-75 blur-lg animate-pulse"
+                  aria-hidden="true"
+                ></div>
+              )}
                <div className="relative">
                 {!submission ? (
-                  <RegistrationForm onSuccess={handleSuccess} />
+                  <RegistrationForm onSuccess={handleSuccess} onInteraction={handleInteraction} />
                 ) : (
                   <ConfirmationPage submission={submission} onReset={handleReset} />
                 )}
