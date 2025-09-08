@@ -14,12 +14,12 @@ import {
 } from '@/components/ui/table';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Loader2 } from 'lucide-react';
+import { Download, Loader2 } from 'lucide-react';
 import type { RegistrationData } from '@/lib/schemas';
+import { Button } from './ui/button';
 
 interface RegistrationEntry extends RegistrationData {
   id: string;
-  competition: string;
 }
 
 export function AdminDashboard() {
@@ -32,12 +32,9 @@ export function AdminDashboard() {
       try {
         const querySnapshot = await getDocs(collectionGroup(firestore, 'registrations'));
         const fetchedRegistrations = querySnapshot.docs.map(doc => {
-            const parentPath = doc.ref.parent.parent?.path;
-            const competition = parentPath ? parentPath.split('/')[0].replace('-',' ') : 'Unknown';
             return {
                 id: doc.id,
                 ...doc.data(),
-                competition: competition,
             } as RegistrationEntry
         });
         setRegistrations(fetchedRegistrations);
@@ -51,6 +48,42 @@ export function AdminDashboard() {
     fetchRegistrations();
   }, []);
 
+  const convertToCSV = (data: RegistrationEntry[]) => {
+    if (data.length === 0) return '';
+    const headers = ['Name', 'Email', 'School', 'RC Car Model', 'Competitions', 'Class'];
+    const csvRows = [headers.join(',')];
+
+    data.forEach(reg => {
+      const competitions = `"${reg.competitions.map(c => c.replace('-', ' ')).join(', ')}"`;
+      const values = [
+        `"${reg.fullName}"`,
+        `"${reg.email}"`,
+        `"${reg.school}"`,
+        `"${reg.rcCarModel}"`,
+        competitions,
+        `"${reg.raceClass}"`
+      ];
+      csvRows.push(values.join(','));
+    });
+
+    return csvRows.join('\n');
+  };
+
+  const downloadCSV = () => {
+    const csvData = convertToCSV(registrations);
+    if (!csvData) return;
+
+    const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    link.setAttribute('download', 'registrations.csv');
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   const renderTable = (data: RegistrationEntry[]) => (
     <Table>
       <TableHeader>
@@ -59,7 +92,7 @@ export function AdminDashboard() {
           <TableHead>Email</TableHead>
           <TableHead>School</TableHead>
           <TableHead>RC Car Model</TableHead>
-          <TableHead>Competition</TableHead>
+          <TableHead>Competitions</TableHead>
           <TableHead>Class</TableHead>
         </TableRow>
       </TableHeader>
@@ -71,7 +104,7 @@ export function AdminDashboard() {
               <TableCell>{reg.email}</TableCell>
               <TableCell>{reg.school}</TableCell>
               <TableCell>{reg.rcCarModel}</TableCell>
-              <TableCell className="capitalize">{reg.competition}</TableCell>
+              <TableCell className="capitalize">{reg.competitions.map(c => c.replace('-', ' ')).join(', ')}</TableCell>
               <TableCell>{reg.raceClass}</TableCell>
             </TableRow>
           ))
@@ -92,9 +125,15 @@ export function AdminDashboard() {
 
   return (
     <div className="min-h-screen bg-background p-4 sm:p-8">
-      <header className="mb-8">
-        <h1 className="text-4xl font-headline font-bold text-primary">Admin Dashboard</h1>
-        <p className="text-muted-foreground">View all competition registrations.</p>
+      <header className="mb-8 flex justify-between items-center">
+        <div>
+          <h1 className="text-4xl font-headline font-bold text-primary">Admin Dashboard</h1>
+          <p className="text-muted-foreground">View all competition registrations.</p>
+        </div>
+        <Button onClick={downloadCSV} disabled={registrations.length === 0}>
+          <Download className="mr-2" />
+          Download as CSV
+        </Button>
       </header>
 
       <main>
