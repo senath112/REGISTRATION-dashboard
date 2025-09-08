@@ -28,10 +28,8 @@ import {
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { registerUserAction } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
-import { registrationFormSchema, type RegistrationData } from '@/lib/schemas';
+import { registrationFormSchema, type RegistrationData, type RegistrationFormData } from '@/lib/schemas';
 import { Checkbox } from './ui/checkbox';
-
-export type { RegistrationData };
 
 interface RegistrationFormProps {
   onSuccess: (data: RegistrationData) => void;
@@ -75,7 +73,7 @@ export function RegistrationForm({ onSuccess, onInteraction }: RegistrationFormP
     }
   };
 
-  const form = useForm<RegistrationData>({
+  const form = useForm<RegistrationFormData>({
     resolver: zodResolver(registrationFormSchema),
     defaultValues: {
       competitions: [],
@@ -217,9 +215,9 @@ export function RegistrationForm({ onSuccess, onInteraction }: RegistrationFormP
                                 checked={field.value?.includes(item.id)}
                                 onCheckedChange={(checked) => {
                                   return checked
-                                    ? field.onChange([...field.value, item.id])
+                                    ? field.onChange([...(field.value || []), item.id])
                                     : field.onChange(
-                                        field.value?.filter(
+                                        (field.value || [])?.filter(
                                           (value) => value !== item.id
                                         )
                                       );

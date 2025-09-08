@@ -2,7 +2,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { collectionGroup, getDocs } from 'firebase/firestore';
+import { collection, getDocs } from 'firebase/firestore';
 import { firestore } from '@/lib/firebase';
 import {
   Table,
@@ -15,10 +15,10 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Download, Loader2 } from 'lucide-react';
-import type { RegistrationData } from '@/lib/schemas';
+import type { RegistrationFormData } from '@/lib/schemas';
 import { Button } from './ui/button';
 
-interface RegistrationEntry extends RegistrationData {
+interface RegistrationEntry extends RegistrationFormData {
   id: string;
 }
 
@@ -30,12 +30,12 @@ export function AdminDashboard() {
     const fetchRegistrations = async () => {
       setLoading(true);
       try {
-        const querySnapshot = await getDocs(collectionGroup(firestore, 'registrations'));
+        const querySnapshot = await getDocs(collection(firestore, 'registrations'));
         const fetchedRegistrations = querySnapshot.docs.map(doc => {
             return {
                 id: doc.id,
-                ...doc.data(),
-            } as RegistrationEntry
+                ...(doc.data() as Omit<RegistrationEntry, 'id'>),
+            }
         });
         setRegistrations(fetchedRegistrations);
       } catch (error) {
@@ -48,14 +48,17 @@ export function AdminDashboard() {
     fetchRegistrations();
   }, []);
 
+  const getContestantKey = (id: string) => id.substring(0, 8).toUpperCase();
+
   const convertToCSV = (data: RegistrationEntry[]) => {
     if (data.length === 0) return '';
-    const headers = ['Name', 'Email', 'School', 'RC Car Model', 'Competitions', 'Class'];
+    const headers = ['Contestant Key', 'Name', 'Email', 'School', 'RC Car Model', 'Competitions', 'Class'];
     const csvRows = [headers.join(',')];
 
     data.forEach(reg => {
       const competitions = `"${reg.competitions.map(c => c.replace('-', ' ')).join(', ')}"`;
       const values = [
+        `"${getContestantKey(reg.id)}"`,
         `"${reg.fullName}"`,
         `"${reg.email}"`,
         `"${reg.school}"`,
@@ -88,6 +91,7 @@ export function AdminDashboard() {
     <Table>
       <TableHeader>
         <TableRow>
+          <TableHead>Contestant Key</TableHead>
           <TableHead>Name</TableHead>
           <TableHead>Email</TableHead>
           <TableHead>School</TableHead>
@@ -100,6 +104,7 @@ export function AdminDashboard() {
         {data.length > 0 ? (
           data.map(reg => (
             <TableRow key={reg.id}>
+              <TableCell className="font-mono">{getContestantKey(reg.id)}</TableCell>
               <TableCell>{reg.fullName}</TableCell>
               <TableCell>{reg.email}</TableCell>
               <TableCell>{reg.school}</TableCell>
@@ -110,7 +115,7 @@ export function AdminDashboard() {
           ))
         ) : (
           <TableRow>
-            <TableCell colSpan={6} className="text-center">
+            <TableCell colSpan={7} className="text-center">
               No registrations found.
             </TableCell>
           </TableRow>

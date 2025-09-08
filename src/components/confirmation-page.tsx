@@ -1,6 +1,6 @@
 'use client';
 
-import { PartyPopper, User, Mail, Car, Trophy, Gamepad2, School } from 'lucide-react';
+import { PartyPopper, User, Mail, Car, Trophy, Gamepad2, School, KeyRound } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import type { RegistrationData } from '@/lib/schemas';
@@ -21,6 +21,11 @@ export function ConfirmationPage({ submission, onReset }: ConfirmationPageProps)
       <CardContent className="space-y-4">
         <h3 className="text-lg font-semibold text-center">Your Race Details</h3>
         <div className="rounded-lg border bg-background/50 p-4 space-y-3 text-sm">
+           <div className="flex items-center">
+            <KeyRound className="h-4 w-4 mr-3 text-accent" />
+            <strong>Contestant Key:</strong>
+            <span className="ml-2 font-mono text-primary">{submission.id}</span>
+          </div>
            <div className="flex items-center">
             <Gamepad2 className="h-4 w-4 mr-3 text-accent" />
             <strong>Competitions:</strong>

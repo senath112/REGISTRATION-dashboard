@@ -21,4 +21,8 @@ export const registrationFormSchema = z.object({
   }),
 });
 
-export type RegistrationData = z.infer<typeof registrationFormSchema>;
+export type RegistrationFormData = z.infer<typeof registrationFormSchema>;
+
+export interface RegistrationData extends RegistrationFormData {
+  id: string;
+}

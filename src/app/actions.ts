@@ -4,7 +4,7 @@
 import { z } from 'zod';
 import { firestore } from '@/lib/firebase';
 import { registrationFormSchema } from '@/lib/schemas';
-import { addDoc, collection, writeBatch } from 'firebase/firestore';
+import { addDoc, collection, doc, writeBatch } from 'firebase/firestore';
 
 export async function registerUserAction(prevState: any, formData: FormData) {
   const validatedFields = registrationFormSchema.safeParse({
@@ -27,18 +27,29 @@ export async function registerUserAction(prevState: any, formData: FormData) {
 
   try {
     const batch = writeBatch(firestore);
+    const mainDocRef = doc(collection(firestore, 'registrations'));
     
     competitions.forEach(competition => {
       const collectionPath = `${competition}/${raceClass}/registrations`;
-      const docRef = collection(firestore, collectionPath);
-      batch.set(addDoc(docRef)._ref, restData);
+      const docRef = doc(firestore, collectionPath, mainDocRef.id);
+      batch.set(docRef, restData);
+    });
+
+    // Also save a master record for easier querying in admin
+    batch.set(mainDocRef, {
+      ...restData,
+      raceClass,
+      competitions,
     });
     
     await batch.commit();
 
     return {
       message: 'Registration successful!',
-      submission: validatedFields.data,
+      submission: {
+        id: mainDocRef.id.substring(0, 8).toUpperCase(),
+        ...validatedFields.data,
+      },
     };
   } catch (error) {
     console.error('Error saving to Firestore:', error);
